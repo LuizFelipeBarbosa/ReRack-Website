@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rerack-cream: #F1E6CE;
+  --color-rerack-cream-light: #FBF3E1;
+  --color-rerack-cream-deep: #E9D9B6;
+  --color-rerack-card: #FCF7EA;
+  --color-rerack-ink: #2C2418;
+  --color-rerack-ink-deep: #1C160F;
+  --color-rerack-dark: #2A2117;
+  --color-rerack-brown: #5C4F3B;
+  --color-rerack-brown-soft: #6B5D49;
+  --color-rerack-brown-light: #63563F;
+  --color-rerack-brown-warm: #7A4E36;
+  --color-rerack-orange: #C25B3A;
+  --color-rerack-orange-deep: #A6492C;
+  --color-rerack-yellow: #F2CD78;
+  --color-rerack-yellow-deep: #E0A636;
+  --color-rerack-olive: #7E8B52;
+  --color-rerack-blue: #3E86A8;
+  --color-rerack-border: #E2D0AC;
+  --color-rerack-border-light: #D8C2A0;
+  --color-rerack-border-deep: #D6C295;
+  --color-rerack-tan: #ECC6A6;
+  --color-rerack-tan-border: #D8A981;
+  --color-rerack-bubble: #F0D6BD;
+  --color-rerack-bubble-border: #E1BD96;
+  --color-rerack-polaroid: #E7D2A6;
+  --color-rerack-polaroid-border: #DCC494;
+  --color-rerack-muted: #C9BCA1;
+  --color-rerack-sold: #B6A079;
+  --color-rerack-paper-line: #E9DBBC;
+
+  --font-display: "Young Serif", serif;
+  --font-hand: "Shantell Sans", cursive;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --animate-floaty: floaty 6s ease-in-out infinite;
+  --animate-swing: swing 4s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+::selection {
+  background: #F2CD78;
+  color: #2C2418;
+}
+
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}

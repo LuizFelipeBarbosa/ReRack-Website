@@ -1,0 +1,95 @@
+---
+const navLinks = [
+  { href: "#how", label: "How it works" },
+  { href: "#features", label: "Features" },
+  { href: "#safety", label: "Safety" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b-2 border-rerack-ink bg-rerack-cream">
+  <nav class="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-8 py-[13px]">
+    <a href="#top" class="flex items-center gap-[11px] text-rerack-ink no-underline">
+      <span class="block -rotate-[7deg]">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <path d="M4 13 L14 3 L27 3 L27 16 L17 26 L4 13 Z" fill="#C25B3A" stroke="#2C2418" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="21.3" cy="8.7" r="2.4" fill="#F1E6CE" stroke="#2C2418" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="font-display text-[23px] tracking-[-0.01em]">Rerack</span>
+    </a>
+
+    <div class="hidden items-center gap-[26px] min-[781px]:flex">
+      <div class="flex items-center gap-6">
+        {navLinks.map((link) => (
+          <a href={link.href} class="text-[14.5px] font-medium text-rerack-brown no-underline transition-colors hover:text-rerack-orange">{link.label}</a>
+        ))}
+      </div>
+      <a href="#start" class="rounded-xl border-[1.5px] border-rerack-orange-deep bg-rerack-orange px-[18px] py-[9px] text-[14.5px] font-semibold text-rerack-cream-light no-underline shadow-[0_9px_18px_-10px_rgba(120,52,30,0.6)] transition-colors hover:bg-rerack-orange-deep">Get started</a>
+    </div>
+
+    <div class="flex items-center gap-[10px] min-[781px]:hidden">
+      <a href="#start" class="whitespace-nowrap rounded-[11px] border-[1.5px] border-rerack-orange-deep bg-rerack-orange px-[15px] py-[11px] text-[13.5px] font-semibold text-rerack-cream-light no-underline shadow-[0_9px_18px_-10px_rgba(120,52,30,0.6)]">Get started</a>
+      <button
+        type="button"
+        id="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        class="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] border-rerack-ink bg-rerack-cream-light p-0"
+      >
+        <span class="flex w-[19px] flex-col gap-[5px]">
+          <span class="menu-bar block h-0.5 rounded-full bg-rerack-ink transition-transform duration-200"></span>
+          <span class="menu-bar menu-bar-mid block h-0.5 rounded-full bg-rerack-ink transition-opacity duration-200"></span>
+          <span class="menu-bar block h-0.5 rounded-full bg-rerack-ink transition-transform duration-200"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    style="display:none"
+    class="absolute inset-x-0 top-full flex-col border-b-2 border-rerack-ink bg-rerack-cream px-8 pb-[18px] pt-[6px] shadow-[0_18px_30px_-18px_rgba(44,36,24,0.4)]"
+  >
+    {navLinks.map((link, i) => (
+      <a
+        href={link.href}
+        class:list={[
+          "px-0.5 py-[14px] text-[16.5px] font-semibold text-rerack-ink no-underline",
+          i < navLinks.length - 1 && "border-b border-[#EADFC4]",
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (toggle && menu) {
+    const bars = menu.parentElement
+      ? menu.parentElement.querySelectorAll<HTMLElement>(".menu-bar")
+      : ([] as HTMLElement[]);
+    let open = false;
+
+    const setOpen = (next: boolean) => {
+      open = next;
+      menu.style.display = open ? "flex" : "none";
+      toggle.setAttribute("aria-expanded", String(open));
+      const [top, mid, bottom] = bars;
+      if (top) top.style.transform = open ? "translateY(7px) rotate(45deg)" : "";
+      if (mid) mid.style.opacity = open ? "0" : "";
+      if (bottom) bottom.style.transform = open ? "translateY(-7px) rotate(-45deg)" : "";
+    };
+
+    toggle.addEventListener("click", () => setOpen(!open));
+    menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+
+    const desktopQuery = window.matchMedia("(min-width: 781px)");
+    desktopQuery.addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
